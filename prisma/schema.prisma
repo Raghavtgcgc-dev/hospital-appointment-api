@@ -1,4 +1,4 @@
-
+// Prisma 7 cleaned introspection: mapped models and fields retain PostgreSQL names.
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"

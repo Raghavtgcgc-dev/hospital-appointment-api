@@ -115,3 +115,30 @@ Raghav
 
 Functional backend prototype for educational purposes.
 Not intended for production use with real patient data.
+## Kalvium Prisma CRUD assignment
+
+The Prisma schema uses PascalCase model names mapped to the existing PostgreSQL tables. The required functions are in `src/patients.ts`, `src/doctors.ts`, and `src/appointments.ts`. The Prisma 7 adapter is configured in `src/lib/prisma.ts`.
+
+### Reproduce locally
+
+```bash
+npm install
+```
+
+Create `.env` from `.env.example` and set `DATABASE_URL` to your own local `hospital_api` PostgreSQL database. Create the tables using the lesson SQL DDL, or, **only on a new empty assignment database**, use `npx prisma db push`. Never run schema-changing commands against a database containing important data without reviewing the changes.
+
+```bash
+npx prisma validate
+npx prisma generate
+npx tsc --noEmit
+npx prisma db seed
+npx tsx src/test.ts
+```
+
+`npx tsx src/test.ts` checks all assignment function names and prints `PASS` lines on success. Its own temporary patient and doctor are deleted after the test. Seeding uses fixed example records and is repeatable.
+
+The REST API from `server.ts` remains available using `npx tsx server.ts`.
+
+### Assignment evidence
+
+See `screenshots/assignment-test.png` for the terminal output of the required `npx tsx src/test.ts` command (after running it locally). Do not commit `.env`, database passwords, real patient data, or generated Prisma Client output.
